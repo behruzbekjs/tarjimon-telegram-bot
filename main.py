@@ -3,13 +3,26 @@ import telebot
 from telebot import types
 from deep_translator import GoogleTranslator
 import easyocr
+from dotenv import load_dotenv # 1. SHUNI QO'SHING
+
+# .env faylini dasturga yuklash
+load_dotenv() # 2. SHUNI QO'SHING
 
 # Bot tokeningizni kiriting
 API_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
-bot = telebot.Bot(API_TOKEN)
+bot = telebot.TeleBot(API_TOKEN)
+import os
+import telebot
+from telebot import types
+from deep_translator import GoogleTranslator
+import easyocr
+
+# Bot tokeningizni kiriting
+API_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
+bot = telebot.TeleBot(API_TOKEN)
 
 # Rasm ichidagi yozuvlarni o'qish uchun (Lotin va Kirill harflari uchun)
-reader = easyocr.Reader(['uz', 'ru', 'en'])
+reader = easyocr.Reader(['uz', 'en'])
 
 # Foydalanuvchilarning holatini (State) saqlash uchun lug'at
 user_sessions = {}
